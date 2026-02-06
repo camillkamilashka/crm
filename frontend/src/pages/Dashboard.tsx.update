@@ -1,0 +1,5 @@
+// Внутри Dashboard компонента:
+
+const handleCreateOrder = () => {
+  navigate('/orders/create'); // Вместо message.info
+};

@@ -1,0 +1,15 @@
+// Замени колонку "Срок" на:
+
+{
+  title: 'Срок',
+  dataIndex: 'deadline',
+  key: 'deadline',
+  width: 120,
+  render: (date: string, record: Order) => (
+    <DeadlineIndicator 
+      deadline={date}
+      status={record.status}
+      priority={record.priority}
+    />
+  ),
+},

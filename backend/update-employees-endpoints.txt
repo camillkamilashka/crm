@@ -1,0 +1,27 @@
+// Получить сотрудников по роли
+app.get('/api/employees/by-role/:role', (req, res) => {
+  const role = req.params.role;
+  const filtered = employees.filter(emp => emp.role === role && emp.isActive);
+  res.json(filtered);
+});
+
+// Получить сотрудников для этапа
+app.get('/api/employees/by-stage/:stageName', (req, res) => {
+  const stageName = req.params.stageName;
+  
+  const roleMap = {
+    'plaster': 'plasterer',
+    'cad': 'cad',
+    'ceramic': 'ceramist',
+    'paint': 'painter',
+    'control': 'admin'
+  };
+  
+  const role = roleMap[stageName];
+  if (!role) {
+    return res.json([]);
+  }
+  
+  const filtered = employees.filter(emp => emp.role === role && emp.isActive);
+  res.json(filtered);
+});

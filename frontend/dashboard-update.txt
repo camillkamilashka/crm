@@ -1,0 +1,29 @@
+// Добавь эти импорты:
+import { TeamOutlined, DollarOutlined } from '@ant-design/icons';
+
+// Внутри Header после кнопки "Новый заказ" добавь:
+<Button 
+  icon={<TeamOutlined />}
+  onClick={() => navigate('/production')}
+  size="large"
+  style={{ 
+    background: 'rgba(255,255,255,0.2)',
+    borderColor: 'rgba(255,255,255,0.3)',
+    color: '#fff'
+  }}
+>
+  Производство
+</Button>
+
+<Button 
+  icon={<DollarOutlined />}
+  onClick={() => navigate('/finance')}
+  size="large"
+  style={{ 
+    background: 'rgba(255,255,255,0.2)',
+    borderColor: 'rgba(255,255,255,0.3)',
+    color: '#fff'
+  }}
+>
+  Финансы
+</Button>
